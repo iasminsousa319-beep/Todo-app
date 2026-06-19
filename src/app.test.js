@@ -50,6 +50,28 @@ describe('API de TODOs', () => {
       expect(res.statusCode).toBe(200);
       expect(Array.isArray(res.body)).toBe(true);
     });
+
+    it('deve filtrar TODOs completados', async () => {
+      // Criar alguns TODOs
+      await request(app).post('/api/todos').send({ title: 'Tarefa 1' });
+      const res2 = await request(app).post('/api/todos').send({ title: 'Tarefa 2' });
+      
+      // Marcar um como completado
+      await request(app)
+        .put(`/api/todos/${res2.body.id}`)
+        .send({ completed: true });
+      
+      // Filtrar apenas completados
+      const res = await request(app).get('/api/todos?completed=true');
+      expect(res.statusCode).toBe(200);
+      expect(res.body.some(t => t.completed === true)).toBe(true);
+    });
+
+    it('deve filtrar TODOs não completados', async () => {
+      const res = await request(app).get('/api/todos?completed=false');
+      expect(res.statusCode).toBe(200);
+      expect(res.body.every(t => t.completed === false)).toBe(true);
+    });
   });
 
   describe('PUT /api/todos/:id', () => {
