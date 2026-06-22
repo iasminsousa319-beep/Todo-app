@@ -2,7 +2,11 @@ const request = require('supertest');
 const app = require('./app');
 
 describe('API de TODOs', () => {
-  let todoId;
+  beforeEach(() => {
+    if (typeof app.resetTodos === 'function') {
+      app.resetTodos();
+    }
+  });
 
   describe('GET /health', () => {
     it('deve retornar status ok', async () => {
@@ -22,8 +26,6 @@ describe('API de TODOs', () => {
       expect(res.body.title).toBe('Primeira tarefa');
       expect(res.body.completed).toBe(false);
       expect(res.body.id).toBeDefined();
-      
-      todoId = res.body.id;
     });
 
     it('deve retornar erro 400 se título vazio', async () => {

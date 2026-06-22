@@ -38,6 +38,9 @@ npm test -- --coverage
 ```
 GET /api/todos
 ```
+Query params:
+- `completed=true` - retorna apenas TODOs concluídos
+- `completed=false` - retorna apenas TODOs não concluídos
 
 ### Criar TODO
 ```
@@ -69,6 +72,14 @@ docker build -t todo-app .
 
 # Run
 docker run -p 3000:3000 todo-app
+```
+
+A imagem Docker também é publicada automaticamente no GitHub Container Registry quando há push para a branch `main`.
+
+Exemplo de tag pública:
+
+```bash
+docker pull ghcr.io/<OWNER>/todo-app:latest
 ```
 
 ## CI/CD

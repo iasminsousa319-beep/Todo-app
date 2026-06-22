@@ -7,6 +7,12 @@ app.use(express.json());
 let todos = [];
 let nextId = 1;
 
+// Helper para reiniciar estado durante testes
+app.resetTodos = () => {
+  todos = [];
+  nextId = 1;
+};
+
 // GET - Listar todos os TODOs
 // Query params: completed (true/false) para filtrar por status
 app.get('/api/todos', (req, res) => {
